@@ -1,6 +1,12 @@
 let boxNumber = 16;
 const maxSizePx = 960;
 
+
+function getRandomColor() {
+    let randomColor = Math.floor(Math.random() * 0xFFFFFF).toString(16);
+    return `#${randomColor}`;
+}
+
 function initGrid() {
     const container = document.getElementById('container');
 
@@ -22,7 +28,10 @@ function initGrid() {
             box.style.height = maxSizePx / boxNumber;
             box.style.width = maxSizePx / boxNumber;
 
-            box.addEventListener('mouseenter', () => box.classList.toggle('mouseover'));
+            box.addEventListener('mouseenter', () => {
+                box.classList.toggle('mouseover');
+                box.style.backgroundColor = getRandomColor();
+            });
             box.addEventListener('mouseleave', () => box.classList.toggle('mouseover'));
 
             row.appendChild(box);
